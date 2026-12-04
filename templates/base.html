@@ -25,6 +25,7 @@
             <a class="navbar-brand" href="{% url 'home' %}">
                 Farmers Productive Cooperative Tracker
             </a>
+            
 
             <button
                 class="navbar-toggler"
@@ -48,6 +49,19 @@
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'home' %}">
                                 Home
+                            </a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'delivery_list' %}">
+                                Deliveries
+                            </a>
+                        </li>
+
+                    {% if user.role != "FARMER" or user.is_superuser %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'stock_list' %}">
+                                Inventory
                             </a>
                         </li>
 
