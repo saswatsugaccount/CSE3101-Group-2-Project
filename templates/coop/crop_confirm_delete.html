@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Delete crop | Cooperative Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card border-danger">
+      <div class="card-body">
+        <h1 class="h4 text-danger">Are you sure?</h1>
+        <p>You are about to delete this crop:</p>
+        <p class="fw-bold">{{ crop.name }} ({{ crop.get_unit_display }}, GYD {{ crop.price_per_unit }} per unit)</p>
+        {% if in_use %}
+          <div class="alert alert-warning">
+            This crop is used in deliveries, sales or stock records, so it cannot be deleted.
+            Deactivate it instead to keep those records.
+          </div>
+          <a href="{% url 'crop_detail' crop.pk %}" class="btn btn-outline-secondary">Back</a>
+        {% else %}
+          <p class="text-muted">This cannot be undone.</p>
+          <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+            <a href="{% url 'crop_detail' crop.pk %}" class="btn btn-outline-secondary">Cancel</a>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

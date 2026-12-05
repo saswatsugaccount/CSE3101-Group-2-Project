@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Stock movements | Cooperative Tracker{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Stock movements</h1>
+  <div><a class="btn btn-link" href="{% url 'stock_list' %}">Available stock</a>
+  {% if can_add %}<a class="btn btn-success" href="{% url 'movement_add' %}">Record movement</a>{% endif %}</div>
+</div>
+<div class="table-responsive"><table class="table table-striped bg-white">
+  <thead><tr><th>Date</th><th>Crop</th><th>Type</th><th class="text-end">Quantity</th><th>Reason</th><th></th></tr></thead>
+  <tbody>
+  {% for r in page %}<tr>
+    <td>{{ r.movement_date }}</td><td>{{ r.crop }}</td><td>{{ r.get_movement_type_display }}</td>
+    <td class="text-end">{{ r.quantity }} {{ r.crop.get_unit_display }}</td><td>{{ r.reason }}</td>
+    <td class="text-end text-nowrap">
+      {% if r.editable %}<a class="btn btn-sm btn-outline-success" href="{% url 'movement_edit' r.pk %}">Edit</a>{% endif %}
+      {% if can_delete %}<a class="btn btn-sm btn-outline-danger" href="{% url 'movement_delete' r.pk %}">Delete</a>{% endif %}
+    </td></tr>
+  {% empty %}<tr><td colspan="6">No stock movements found.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% include "coop/inventory/_pages.html" %}
+{% endblock %}

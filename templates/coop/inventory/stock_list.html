@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Inventory | Cooperative Tracker{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Available stock</h1>
+  <a class="btn btn-outline-success" href="{% url 'movement_list' %}">Stock movements</a>
+</div>
+<div class="table-responsive"><table class="table table-striped bg-white">
+  <thead><tr><th>Crop</th><th class="text-end">Delivered</th><th class="text-end">Stock in</th><th class="text-end">Stock out</th><th class="text-end">Sold</th><th class="text-end">Available</th></tr></thead>
+  <tbody>
+  {% for row in rows %}<tr>
+    <td>{{ row.crop.name }} <span class="text-muted">({{ row.crop.get_unit_display }})</span></td>
+    <td class="text-end">{{ row.delivered|floatformat:2 }}</td><td class="text-end">{{ row.added|floatformat:2 }}</td>
+    <td class="text-end">{{ row.removed|floatformat:2 }}</td><td class="text-end">{{ row.sold|floatformat:2 }}</td>
+    <td class="text-end fw-bold">{{ row.available|floatformat:2 }}</td></tr>
+  {% empty %}<tr><td colspan="6">No crops have been added yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+<p class="text-muted">Available = delivered + stock in − stock out − sold</p>
+{% endblock %}
