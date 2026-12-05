@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ label }} | Cooperative Tracker{% endblock %}
+{% block content %}
+<h1 class="h4">Delete this {{ label }}?</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<p>{{ record }}</p>
+<p>This cannot be undone and available stock will change.</p>
+<form method="post">{% csrf_token %}
+  <button class="btn btn-danger">Yes, delete</button> <a class="btn btn-link" href="{% url list_url %}">Cancel</a>
+</form>
+{% endblock %}

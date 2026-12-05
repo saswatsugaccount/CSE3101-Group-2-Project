@@ -1,4 +1,4 @@
-from django.urls import path
+﻿from django.urls import include, path
 
 from . import farmer_views, views
 
@@ -12,7 +12,7 @@ urlpatterns = [
     path("sales/<int:pk>/edit/", views.sale_update, name="sale_update"),
     path("sales/<int:pk>/delete/", views.sale_delete, name="sale_delete"),
 
-    # Farmers (Person B)
+    # Farmers
     path("farmers/", farmer_views.farmer_list, name="farmer_list"),
     path("farmers/new/", farmer_views.farmer_create, name="farmer_create"),
     path("farmers/me/", farmer_views.my_farmer_record, name="my_farmer_record"),
@@ -21,7 +21,7 @@ urlpatterns = [
     path("farmers/<int:pk>/status/", farmer_views.farmer_toggle_active, name="farmer_toggle_active"),
     path("farmers/<int:pk>/delete/", farmer_views.farmer_delete, name="farmer_delete"),
 
-    # Crops / produce types (Person B)
+    # Crops
     path("crops/", farmer_views.crop_list, name="crop_list"),
     path("crops/new/", farmer_views.crop_create, name="crop_create"),
     path("crops/<int:pk>/", farmer_views.crop_detail, name="crop_detail"),
@@ -33,4 +33,7 @@ urlpatterns = [
     path("reports/monthly/", views.report_monthly, name="report_monthly"),
     path("reports/farmers/", views.report_farmer, name="report_farmer"),
     path("reports/stock/", views.report_stock, name="report_stock"),
+
+    # Deliveries and inventory
+    path("", include("coop.inventory_urls")),
 ]
