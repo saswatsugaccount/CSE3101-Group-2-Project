@@ -28,6 +28,10 @@ class Farmer(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
         null=True, blank=True, related_name="farmer_profile",
     )
+    registered_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+        editable=False, related_name="farmers_registered",
+    )
 
     class Meta:
         ordering = ["name"]
@@ -41,6 +45,7 @@ class Crop(models.Model):
         KG = "KG", "Kilogram (kg)"
         BAG = "BAG", "Bag"
         BUNCH = "BUNCH", "Bunch"
+        CARTON = "CARTON", "Carton"
         DOZEN = "DOZEN", "Dozen"
 
     name = models.CharField(max_length=100, unique=True)

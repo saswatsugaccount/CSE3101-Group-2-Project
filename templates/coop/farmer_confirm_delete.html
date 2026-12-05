@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Delete farmer | Cooperative Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card border-danger">
+      <div class="card-body">
+        <h1 class="h4 text-danger">Are you sure?</h1>
+        <p>You are about to delete this farmer:</p>
+        <p class="fw-bold">{{ farmer.name }} ({{ farmer.farmer_id }}), {{ farmer.village }}</p>
+        {% if has_deliveries %}
+          <div class="alert alert-warning">
+            This farmer has deliveries recorded, so they cannot be deleted.
+            Deactivate the farmer instead to keep their records.
+          </div>
+          <a href="{% url 'farmer_detail' farmer.pk %}" class="btn btn-outline-secondary">Back</a>
+        {% else %}
+          <p class="text-muted">This cannot be undone.</p>
+          <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+            <a href="{% url 'farmer_detail' farmer.pk %}" class="btn btn-outline-secondary">Cancel</a>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

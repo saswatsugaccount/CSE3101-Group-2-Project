@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ farmer.name }} | Cooperative Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">{{ farmer.name }}</h1>
+  {% if farmer.is_active %}<span class="badge bg-success">Active</span>
+  {% else %}<span class="badge bg-secondary">Inactive</span>{% endif %}
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-4">Farmer ID</dt><dd class="col-sm-8">{{ farmer.farmer_id }}</dd>
+      <dt class="col-sm-4">Phone number</dt><dd class="col-sm-8">{{ farmer.phone }}</dd>
+      <dt class="col-sm-4">Village / region</dt><dd class="col-sm-8">{{ farmer.village }}</dd>
+      <dt class="col-sm-4">Date joined</dt><dd class="col-sm-8">{{ farmer.date_joined }}</dd>
+      {% if not is_own_record %}
+        <dt class="col-sm-4">Login account</dt><dd class="col-sm-8">{{ farmer.user.username|default:"Not linked" }}</dd>
+        <dt class="col-sm-4">Registered by</dt><dd class="col-sm-8">{{ farmer.registered_by|default:"-" }}</dd>
+      {% endif %}
+    </dl>
+  </div>
+</div>
+
+<h2 class="h5 mb-2">Deliveries</h2>
+{% if deliveries %}
+<div class="table-responsive mb-3">
+  <table class="table table-striped align-middle bg-white">
+    <thead class="table-success">
+      <tr><th>Date</th><th>Crop</th><th class="text-end">Quantity</th><th class="text-end">Value (GYD)</th></tr>
+    </thead>
+    <tbody>
+      {% for delivery in deliveries %}
+      <tr>
+        <td>{{ delivery.delivery_date }}</td>
+        <td>{{ delivery.crop.name }}</td>
+        <td class="text-end">{{ delivery.quantity }} {{ delivery.crop.get_unit_display }}</td>
+        <td class="text-end">{{ delivery.total_value }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr class="fw-bold"><td colspan="3">Total value</td><td class="text-end">{{ total_value }}</td></tr>
+    </tfoot>
+  </table>
+</div>
+{% else %}
+  <div class="alert alert-info">No deliveries recorded for this farmer yet.</div>
+{% endif %}
+
+{% if not is_own_record or can_edit %}
+<div class="d-flex flex-wrap gap-2">
+  <a href="{% url 'farmer_list' %}" class="btn btn-outline-secondary">Back to farmers</a>
+  {% if can_edit %}
+    <a href="{% url 'farmer_update' farmer.pk %}" class="btn btn-success">Edit</a>
+    <form method="post" action="{% url 'farmer_toggle_active' farmer.pk %}" class="d-inline">
+      {% csrf_token %}
+      {% if farmer.is_active %}
+        <button type="submit" class="btn btn-outline-warning">Deactivate</button>
+      {% else %}
+        <button type="submit" class="btn btn-outline-success">Reactivate</button>
+      {% endif %}
+    </form>
+  {% endif %}
+  {% if can_delete %}
+    <a href="{% url 'farmer_delete' farmer.pk %}" class="btn btn-danger">Delete</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}
